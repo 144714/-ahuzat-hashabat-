@@ -34,32 +34,25 @@ export function HomePage() {
           <p className="hero__brand">עונג שבת</p>
           <h1 className="hero__headline">השולחן מתמלא ריחות של בית</h1>
           <p className="hero__lead">
-            טקס נרות, שולחן חי, ניגונים חסידיים, {recipes.length} מתכונים ומערכת שלמה לשבת מושלמת.
+            {recipes.length} מתכוני שבת מטורפים — חלות, דגים, מרקים, בשר, חמין, סלטים, קינוחים ומשקאות —
+            באווירה חסידית אפלה עם ניגונים ונרות.
           </p>
           <div className="action-row hero-actions hero-cta-stack">
-            <Link className="btn" to="/leil">
-              היכנסו לליל שבת
+            <Link className="btn" to="/browse">
+              לכל המתכונים
             </Link>
-            <Link className="btn btn--ghost light" to="/table">
-              השולחן החי
+            <Link className="btn btn--ghost light" to="/collections">
+              אוספים מוכנים
             </Link>
-            <Link className="btn btn--ghost light" to="/browse">
-              מתכונים
+            <Link className="btn btn--ghost light" to="/roulette">
+              רולטת שבת
             </Link>
           </div>
           <div className="mega-stat">
             <span>{recipes.length} מתכונים</span>
-            <span>טקס + הבדלה</span>
-            <span>5 ניגונים + ויזואלייזר</span>
-            <span>שולחן + כרטיסי מקום</span>
-          </div>
-          <div className="layer-chip-row">
-            <span className="layer-chip">שכבת כוכבים</span>
-            <span className="layer-chip">שכבת אותיות</span>
-            <span className="layer-chip">שכבת וינייט</span>
-            <span className="layer-chip">שכבת נרות</span>
-            <span className="layer-chip">שכבת ניגונים</span>
-            <span className="layer-chip">? לקיצורים</span>
+            <span>9 קטגוריות</span>
+            <span>ניגונים + נרות</span>
+            <span>תפריט + קניות</span>
           </div>
         </div>
       </section>
@@ -69,8 +62,8 @@ export function HomePage() {
           <Reveal>
             <div className="hasidic-ribbon">
               <p>
-                אווירה חסידית אפלה · לחצו <strong>נגנו</strong> בפינה לניגוני עונג שבת ברקע ·{' '}
-                <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>
+                אווירה חסידית · לחצו <strong>נגנו</strong> לניגונים · הדליקו <strong>נרות</strong> ·{' '}
+                <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> לחיפוש
               </p>
               <Link className="btn btn--ghost" to="/spirit">
                 ברכות וזמירות
@@ -90,63 +83,43 @@ export function HomePage() {
         <div className="container">
           <div className="section__head">
             <div>
-              <h2 className="section__title">חוויה שלמה לשבת</h2>
-              <p className="section__sub">לא רק מתכונים — מערכת שמלווה מהקניות ועד הכף האחרונה.</p>
+              <h2 className="section__title">מתכונים ואווירה</h2>
+              <p className="section__sub">התמקדות במה שחשוב: אוכל מושלם ושולחן שמרגיש שבת.</p>
             </div>
           </div>
           <Reveal>
-          <div className="feature-grid feature-grid--dense">
-            <Link to="/leil" className="feature-tile">
-              <strong>טקס ליל שבת</strong>
-              <span>מהנרות עד ברכת המזון — מודרך ומואר</span>
-            </Link>
-            <Link to="/havdalah" className="feature-tile">
-              <strong>הבדלה</strong>
-              <span>יין, בשמים ואור קלוע למוצאי שבת</span>
-            </Link>
-            <Link to="/table" className="feature-tile">
-              <strong>השולחן החי</strong>
-              <span>סעודה עגולה עם המנות שלכם סביב האור</span>
-            </Link>
-            <Link to="/places" className="feature-tile">
-              <strong>כרטיסי מקום</strong>
-              <span>שמות ליד הצלחות — מוכנים להדפסה</span>
-            </Link>
-            <Link to="/studio" className="feature-tile">
-              <strong>סטודיו שבת</strong>
-              <span>ציר זמן להכנות, אורחים, נרות והישגים</span>
-            </Link>
-            <Link to="/planner" className="feature-tile">
-              <strong>מתכנן תפריט חכם</strong>
-              <span>שישי + שבת עם איזון כשרות ומחולל אוטומטי</span>
-            </Link>
-            <Link to="/collections" className="feature-tile">
-              <strong>אוספים מוכנים</strong>
-              <span>אשכנזי, מודרני, חמין, חלבי ועוד</span>
-            </Link>
-            <Link to="/shopping" className="feature-tile">
-              <strong>רשימת קניות</strong>
-              <span>איחוד מצרכים, סימון, העתקה והדפסה</span>
-            </Link>
-            <Link to="/spirit" className="feature-tile">
-              <strong>ברכות וזמירות</strong>
-              <span>נרות, קידוש, שלום עליכם והקראה</span>
-            </Link>
-            <Link to="/roulette" className="feature-tile">
-              <strong>רולטת שבת</strong>
-              <span>כשאין השראה — הספינים מחליטים</span>
-            </Link>
-            <Link to="/seudah" className="feature-tile">
-              <strong>כרטיס סעודה</strong>
-              <span>הדפסת תפריט מעוצב לשולחן</span>
-            </Link>
-            <Link to="/favorites" className="feature-tile">
-              <strong>השולחן שלי</strong>
-              <span>
-                {favorites.length} מועדפים · {recent.length} נצפו לאחרונה
-              </span>
-            </Link>
-          </div>
+            <div className="feature-grid feature-grid--dense">
+              <Link to="/browse" className="feature-tile">
+                <strong>ספריית מתכונים</strong>
+                <span>{recipes.length} מנות לכל מה שצריך על השולחן</span>
+              </Link>
+              <Link to="/collections" className="feature-tile">
+                <strong>אוספים מוכנים</strong>
+                <span>אשכנזי, מודרני, חמין, חסידי ועוד</span>
+              </Link>
+              <Link to="/planner" className="feature-tile">
+                <strong>מתכנן תפריט</strong>
+                <span>שישי + שבת עם איזון כשרות</span>
+              </Link>
+              <Link to="/shopping" className="feature-tile">
+                <strong>רשימת קניות</strong>
+                <span>איחוד מצרכים מהתפריט</span>
+              </Link>
+              <Link to="/roulette" className="feature-tile">
+                <strong>רולטת שבת</strong>
+                <span>כשאין השראה — הספינים מחליטים</span>
+              </Link>
+              <Link to="/spirit" className="feature-tile">
+                <strong>ברכות וזמירות</strong>
+                <span>אווירת שבת ליד השולחן</span>
+              </Link>
+              <Link to="/favorites" className="feature-tile">
+                <strong>השולחן שלי</strong>
+                <span>
+                  {favorites.length} מועדפים · {recent.length} נצפו לאחרונה
+                </span>
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -163,16 +136,21 @@ export function HomePage() {
             </Link>
           </div>
           <div className="category-rail">
-            {categories.map((category) => (
-              <Link
-                key={category.id}
-                className="category-chip"
-                to={`/browse?category=${category.id}`}
-              >
-                <strong>{category.name}</strong>
-                <span>{category.description}</span>
-              </Link>
-            ))}
+            {categories.map((category) => {
+              const count = recipes.filter((r) => r.category === category.id).length
+              return (
+                <Link
+                  key={category.id}
+                  className="category-chip"
+                  to={`/browse?category=${category.id}`}
+                >
+                  <strong>
+                    {category.name} · {count}
+                  </strong>
+                  <span>{category.description}</span>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

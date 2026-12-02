@@ -14,7 +14,7 @@ export function Header() {
       ? []
       : recipes
           .filter((r) => r.title.includes(q.trim()) || r.tags.some((t) => t.includes(q.trim())))
-          .slice(0, 6)
+          .slice(0, 8)
 
   const pendingShop = shopping.filter((s) => !s.checked).length
 
@@ -29,7 +29,7 @@ export function Header() {
           <input
             className="field"
             type="search"
-            placeholder="חיפוש · או Ctrl/⌘ K"
+            placeholder={`חיפוש ב־${recipes.length} מתכונים · Ctrl/⌘ K`}
             value={q}
             onChange={(e) => {
               setQ(e.target.value)
@@ -63,32 +63,20 @@ export function Header() {
         </button>
 
         <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="ניווט ראשי">
-          <NavLink to="/leil" onClick={() => setMenuOpen(false)}>
-            ליל שבת
-          </NavLink>
-          <NavLink to="/havdalah" onClick={() => setMenuOpen(false)}>
-            הבדלה
-          </NavLink>
-          <NavLink to="/table" onClick={() => setMenuOpen(false)}>
-            שולחן
-          </NavLink>
-          <NavLink to="/places" onClick={() => setMenuOpen(false)}>
-            מקומות
-          </NavLink>
           <NavLink to="/browse" onClick={() => setMenuOpen(false)}>
             מתכונים
-          </NavLink>
-          <NavLink to="/planner" onClick={() => setMenuOpen(false)}>
-            תפריט
-          </NavLink>
-          <NavLink to="/studio" onClick={() => setMenuOpen(false)}>
-            סטודיו
           </NavLink>
           <NavLink to="/collections" onClick={() => setMenuOpen(false)}>
             אוספים
           </NavLink>
+          <NavLink to="/planner" onClick={() => setMenuOpen(false)}>
+            תפריט
+          </NavLink>
           <NavLink to="/shopping" onClick={() => setMenuOpen(false)}>
             קניות{pendingShop ? <em className="badge">{pendingShop}</em> : null}
+          </NavLink>
+          <NavLink to="/roulette" onClick={() => setMenuOpen(false)}>
+            רולטה
           </NavLink>
           <NavLink to="/spirit" onClick={() => setMenuOpen(false)}>
             זמירות

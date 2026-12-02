@@ -1,11 +1,12 @@
 import type { CategoryId, Kashrut, Recipe } from '../types'
 import { categories } from './categories'
 import { extraRecipes } from './extraRecipes'
+import { megaRecipes } from './megaRecipes'
 import { recipes as baseRecipes } from './recipes'
 
 export { categories }
 
-export const recipes: Recipe[] = [...baseRecipes, ...extraRecipes]
+export const recipes: Recipe[] = [...baseRecipes, ...extraRecipes, ...megaRecipes]
 
 export function getRecipeById(id: string): Recipe | undefined {
   return recipes.find((r) => r.id === id)

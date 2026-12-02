@@ -6,16 +6,11 @@ import { useAppState } from '../context/AppState'
 
 const PAGES = [
   { id: 'home', title: 'דף הבית', path: '/', hint: 'ראשי' },
-  { id: 'leil', title: 'טקס ליל שבת', path: '/leil', hint: 'טקס' },
-  { id: 'havdalah', title: 'הבדלה', path: '/havdalah', hint: 'מוצ״ש' },
-  { id: 'table', title: 'השולחן החי', path: '/table', hint: 'שולחן' },
-  { id: 'places', title: 'כרטיסי מקום', path: '/places', hint: 'אירוח' },
   { id: 'browse', title: 'כל המתכונים', path: '/browse', hint: 'מתכונים' },
   { id: 'planner', title: 'מתכנן תפריט', path: '/planner', hint: 'תפריט' },
   { id: 'shopping', title: 'רשימת קניות', path: '/shopping', hint: 'קניות' },
-  { id: 'studio', title: 'סטודיו שבת', path: '/studio', hint: 'לוח הכנות' },
   { id: 'collections', title: 'אוספים מוכנים', path: '/collections', hint: 'אוסף' },
-  { id: 'spirit', title: 'ברכות וזמירות', path: '/spirit', hint: 'רוח' },
+  { id: 'spirit', title: 'ברכות וזמירות', path: '/spirit', hint: 'אווירה' },
   { id: 'roulette', title: 'רולטת שבת', path: '/roulette', hint: 'רולטה' },
   { id: 'favorites', title: 'השולחן שלי', path: '/favorites', hint: 'מועדפים' },
 ]
