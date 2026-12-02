@@ -74,6 +74,10 @@ export function BrowsePage() {
           }}
         />
 
+        <p className="muted" style={{ marginBottom: '1rem' }}>
+          נמצאו {results.length} מתכונים
+        </p>
+
         {results.length === 0 ? (
           <div className="empty-state">לא נמצאו מתכונים תואמים. נסו ניסוח אחר או אפסו סינון.</div>
         ) : (

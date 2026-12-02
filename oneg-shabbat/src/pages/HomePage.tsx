@@ -1,36 +1,88 @@
 import { Link } from 'react-router-dom'
 import { categories, getFeaturedRecipes, recipes } from '../data'
 import { RecipeCard } from '../components/RecipeCard'
+import { ShabbatClock } from '../components/ShabbatClock'
+import { useAppState } from '../context/AppState'
+import { getRecipeById } from '../data'
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=1800&q=80'
 
 export function HomePage() {
   const featured = getFeaturedRecipes()
+  const { recent, favorites } = useAppState()
+  const recentRecipes = recent
+    .map((id) => getRecipeById(id))
+    .filter(Boolean)
+    .slice(0, 3)
 
   return (
     <>
       <section className="hero" aria-label="פתח">
         <div className="hero__media">
-          <img
-            src={HERO_IMAGE}
-            alt="חלות זהובות טריות לשולחן השבת"
-          />
+          <img src={HERO_IMAGE} alt="חלות זהובות טריות לשולחן השבת" />
           <div className="hero__veil" />
+          <div className="hero__orbs" aria-hidden>
+            <span />
+            <span />
+            <span />
+          </div>
         </div>
         <div className="container hero__content">
           <p className="hero__brand">עונג שבת</p>
           <h1 className="hero__headline">השולחן מתמלא ריחות של בית</h1>
           <p className="hero__lead">
-            מתכונים יהודיים אמיתיים לשבת — מחלה קלועה ועד חמין של לילה, עם תמונות שמעוררות תיאבון.
+            חוויית שבת מלאה: מתכונים, מתכנן תפריט, רשימת קניות, מצב בישול ורולטה שתחליט בשבילכם.
           </p>
-          <Link className="btn" to="/browse">
-            לעיון במתכונים
-          </Link>
+          <div className="action-row hero-actions">
+            <Link className="btn" to="/browse">
+              לעיון במתכונים
+            </Link>
+            <Link className="btn btn--ghost light" to="/planner">
+              תכננו את השולחן
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="section" id="categories">
+      <section className="section" style={{ paddingTop: '2.5rem', paddingBottom: '1rem' }}>
+        <div className="container">
+          <ShabbatClock />
+        </div>
+      </section>
+
+      <section className="section feature-strip" id="features">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <h2 className="section__title">חוויה שלמה לשבת</h2>
+              <p className="section__sub">לא רק מתכונים — מערכת שמלווה מהקניות ועד הכף האחרונה.</p>
+            </div>
+          </div>
+          <div className="feature-grid">
+            <Link to="/planner" className="feature-tile">
+              <strong>מתכנן תפריט חכם</strong>
+              <span>שישי + שבת עם איזון כשרות ומחולל אוטומטי</span>
+            </Link>
+            <Link to="/shopping" className="feature-tile">
+              <strong>רשימת קניות</strong>
+              <span>איחוד מצרכים, סימון, העתקה והדפסה</span>
+            </Link>
+            <Link to="/roulette" className="feature-tile">
+              <strong>רולטת שבת</strong>
+              <span>כשאין השראה — הספינים מחליטים</span>
+            </Link>
+            <Link to="/favorites" className="feature-tile">
+              <strong>השולחן שלי</strong>
+              <span>
+                {favorites.length} מועדפים · {recent.length} נצפו לאחרונה
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="categories" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="section__head">
             <div>
@@ -38,7 +90,7 @@ export function HomePage() {
               <p className="section__sub">מסלול מלא לשולחן השבת — מהקידוש ועד הקינוח.</p>
             </div>
             <Link className="btn btn--ghost" to="/browse">
-              כל המתכונים
+              כל המתכונים ({recipes.length})
             </Link>
           </div>
           <div className="category-rail">
@@ -61,9 +113,7 @@ export function HomePage() {
           <div className="section__head">
             <div>
               <h2 className="section__title">נבחרי השולחן</h2>
-              <p className="section__sub">
-                {recipes.length} מתכונים מוכנים — כאן כמה מהאהובים ביותר להתחיל איתם.
-              </p>
+              <p className="section__sub">נקודת פתיחה מושלמת לארוחה חגיגית.</p>
             </div>
           </div>
           <div className="recipe-grid">
@@ -73,6 +123,24 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {recentRecipes.length ? (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <div className="section__head">
+              <div>
+                <h2 className="section__title">חזרתם לכאן</h2>
+                <p className="section__sub">המתכונים שפתחתם לאחרונה.</p>
+              </div>
+            </div>
+            <div className="recipe-grid">
+              {recentRecipes.map((recipe, index) =>
+                recipe ? <RecipeCard key={recipe.id} recipe={recipe} index={index} /> : null,
+              )}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   )
 }

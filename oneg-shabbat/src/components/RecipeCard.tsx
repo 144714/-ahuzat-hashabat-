@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Recipe } from '../types'
 import { getCategoryName } from '../data'
+import { useAppState } from '../context/AppState'
 
 interface Props {
   recipe: Recipe
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function RecipeCard({ recipe, index = 0 }: Props) {
+  const { isFavorite } = useAppState()
   return (
     <Link
       to={`/recipe/${recipe.id}`}
@@ -16,6 +18,7 @@ export function RecipeCard({ recipe, index = 0 }: Props) {
     >
       <div className="recipe-card__media">
         <img src={recipe.image} alt={recipe.imageAlt} loading="lazy" />
+        {isFavorite(recipe.id) ? <span className="fav-dot" title="מועדף" /> : null}
       </div>
       <div className="recipe-card__body">
         <div className="recipe-card__meta">
