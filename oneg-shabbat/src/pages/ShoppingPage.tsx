@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { ConfettiBurst } from '../components/ConfettiBurst'
 import { useAppState } from '../context/AppState'
 import { collectIngredients } from '../lib/menuBuilder'
 
@@ -13,11 +14,20 @@ export function ShoppingPage() {
     toast,
   } = useAppState()
   const [manual, setManual] = useState('')
+  const [celebrate, setCelebrate] = useState(false)
 
   const progress = useMemo(() => {
     if (!shopping.length) return 0
     return Math.round((shopping.filter((i) => i.checked).length / shopping.length) * 100)
   }, [shopping])
+
+  useEffect(() => {
+    if (shopping.length > 0 && progress === 100) {
+      setCelebrate(true)
+      const t = window.setTimeout(() => setCelebrate(false), 1800)
+      return () => window.clearTimeout(t)
+    }
+  }, [progress, shopping.length])
 
   function syncFromMenu() {
     const ids = [
@@ -56,12 +66,9 @@ export function ShoppingPage() {
     toast('הרשימה הועתקה')
   }
 
-  function printList() {
-    window.print()
-  }
-
   return (
     <section className="section shopping-print">
+      <ConfettiBurst show={celebrate} />
       <div className="container">
         <div className="section__head">
           <div>
@@ -75,7 +82,7 @@ export function ShoppingPage() {
             <button type="button" className="btn btn--ghost" onClick={copyList}>
               העתקה
             </button>
-            <button type="button" className="btn btn--ghost" onClick={printList}>
+            <button type="button" className="btn btn--ghost" onClick={() => window.print()}>
               הדפסה
             </button>
             <button type="button" className="btn btn--ghost" onClick={clearCheckedShopping}>
@@ -89,6 +96,7 @@ export function ShoppingPage() {
         </div>
         <p className="muted" style={{ marginBottom: '1rem' }}>
           {progress}% הושלם · {shopping.length} פריטים
+          {progress === 100 && shopping.length ? ' · כל הכבוד, המזווה מוכן' : ''}
         </p>
 
         <div className="shop-add">

@@ -4,6 +4,8 @@ import { CandleAmbiance } from './components/CandleAmbiance'
 import { CommandPalette } from './components/CommandPalette'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { KitchenTimers } from './components/KitchenTimers'
+import { Splash } from './components/Splash'
 import { ToastStack } from './components/ToastStack'
 import { AppStateProvider } from './context/AppState'
 import { BrowsePage } from './pages/BrowsePage'
@@ -51,6 +53,8 @@ function AppRoutes() {
       <ToastStack />
       <CommandPalette />
       <CandleAmbiance />
+      <KitchenTimers />
+      <Splash />
     </>
   )
 }

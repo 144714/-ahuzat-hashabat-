@@ -5,6 +5,8 @@ import { useAppState } from '../context/AppState'
 import { CookMode } from '../components/CookMode'
 import { RecipeCard } from '../components/RecipeCard'
 import { relatedRecipes, scaleIngredientLine } from '../lib/menuBuilder'
+import { leftoversFor } from '../data/leftovers'
+import { pairingFor } from '../data/pairings'
 import { findSubs } from '../data/substitutions'
 
 export function RecipePage() {
@@ -213,6 +215,20 @@ export function RecipePage() {
                 </span>
               ))}
             </div>
+          </div>
+
+          <div className="pair-box">
+            <h2>זיווג לשולחן</h2>
+            <p>{pairingFor(recipe.id, recipe.category)}</p>
+          </div>
+
+          <div className="left-box">
+            <h2>מה עושים עם שאריות</h2>
+            <ul className="tip-list">
+              {leftoversFor(recipe.id).map((idea) => (
+                <li key={idea}>{idea}</li>
+              ))}
+            </ul>
           </div>
 
           {subHints.length ? (

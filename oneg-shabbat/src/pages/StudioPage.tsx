@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { getRecipeById } from '../data'
+import { useAppState } from '../context/AppState'
 import { ACHIEVEMENTS } from '../lib/achievements'
 import { buildFridayTimeline, formatOffset } from '../lib/prepTimeline'
-import { useAppState } from '../context/AppState'
 
 export function StudioPage() {
   const {
@@ -15,11 +15,65 @@ export function StudioPage() {
     setAmbiance,
     achievements,
     cooked,
+    favorites,
+    recent,
+    notes,
+    shopping,
+    cityId,
+    toast,
   } = useAppState()
 
   const timeline = buildFridayTimeline(menu)
   const fridayIds = Object.values(menu.friday).filter(Boolean) as string[]
   const guestFactor = Math.max(0.5, guests / 6)
+
+  function exportBackup() {
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      favorites,
+      recent,
+      notes,
+      menu,
+      shopping,
+      guests,
+      cityId,
+      achievements,
+      cooked,
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'oneg-shabbat-backup.json'
+    a.click()
+    URL.revokeObjectURL(url)
+    toast('הגיבוי ירד לקובץ')
+  }
+
+  function importBackup(file: File) {
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result)) as Record<string, unknown>
+        if (data.favorites) localStorage.setItem('oneg-favs', JSON.stringify(data.favorites))
+        if (data.recent) localStorage.setItem('oneg-recent', JSON.stringify(data.recent))
+        if (data.notes) localStorage.setItem('oneg-notes', JSON.stringify(data.notes))
+        if (data.menu) localStorage.setItem('oneg-menu', JSON.stringify(data.menu))
+        if (data.shopping) localStorage.setItem('oneg-shop', JSON.stringify(data.shopping))
+        if (data.guests != null) localStorage.setItem('oneg-guests', JSON.stringify(data.guests))
+        if (data.cityId) localStorage.setItem('oneg-city', JSON.stringify(data.cityId))
+        if (data.achievements)
+          localStorage.setItem('oneg-achievements', JSON.stringify(data.achievements))
+        if (data.cooked) localStorage.setItem('oneg-cooked', JSON.stringify(data.cooked))
+        toast('הגיבוי שוחזר — מרעננים…')
+        window.setTimeout(() => window.location.reload(), 600)
+      } catch {
+        toast('קובץ גיבוי לא תקין')
+      }
+    }
+    reader.readAsText(file)
+  }
 
   return (
     <section className="section">
@@ -28,8 +82,28 @@ export function StudioPage() {
           <div>
             <h1 className="section__title">סטודיו שבת</h1>
             <p className="section__sub">
-              לוח הכנות לשישי, מספר אורחים, אווירה והישגים — מרכז השליטה של השולחן.
+              לוח הכנות לשישי, מספר אורחים, אווירה, הישגים וגיבוי מלא של הנתונים.
             </p>
+          </div>
+          <div className="action-row">
+            <button type="button" className="btn btn--ghost" onClick={exportBackup}>
+              ייצוא גיבוי
+            </button>
+            <label className="btn btn--ghost" style={{ cursor: 'pointer' }}>
+              ייבוא גיבוי
+              <input
+                type="file"
+                accept="application/json,.json"
+                hidden
+                onChange={(e) => {
+                  const f = e.target.files?.[0]
+                  if (f) importBackup(f)
+                }}
+              />
+            </label>
+            <Link className="btn" to="/seudah">
+              כרטיס סעודה
+            </Link>
           </div>
         </div>
 
@@ -118,7 +192,9 @@ export function StudioPage() {
           </div>
 
           <div className="studio-card">
-            <h2>הישגים ({achievements.length}/{ACHIEVEMENTS.length})</h2>
+            <h2>
+              הישגים ({achievements.length}/{ACHIEVEMENTS.length})
+            </h2>
             <div className="achieve-grid">
               {ACHIEVEMENTS.map((a) => (
                 <div

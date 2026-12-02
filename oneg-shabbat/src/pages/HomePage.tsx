@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { categories, getFeaturedRecipes, recipes } from '../data'
 import { RecipeCard } from '../components/RecipeCard'
+import { Reveal } from '../components/Reveal'
 import { ShabbatClock } from '../components/ShabbatClock'
 import { useAppState } from '../context/AppState'
 import { getRecipeById } from '../data'
@@ -32,7 +33,7 @@ export function HomePage() {
           <p className="hero__brand">עונג שבת</p>
           <h1 className="hero__headline">השולחן מתמלא ריחות של בית</h1>
           <p className="hero__lead">
-            חוויית שבת מלאה: מתכונים, מתכנן תפריט, רשימת קניות, מצב בישול ורולטה שתחליט בשבילכם.
+            מערכת שבת בקצה היכולת — מהנרות והזמירות עד התפריט, הקניות והטיימר על האש.
           </p>
           <div className="action-row hero-actions">
             <Link className="btn" to="/browse">
@@ -47,7 +48,20 @@ export function HomePage() {
 
       <section className="section" style={{ paddingTop: '2.5rem', paddingBottom: '1rem' }}>
         <div className="container">
-          <ShabbatClock />
+          <Reveal>
+            <div className="edge-banner">
+              <p>
+                לוח פקודות בכל רגע: <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> · טיימרי מטבח בפינה ·
+                מצב נרות מהכותרת
+              </p>
+              <Link className="btn btn--ghost" to="/studio">
+                פתחו את הסטודיו
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <ShabbatClock />
+          </Reveal>
         </div>
       </section>
 
@@ -59,6 +73,7 @@ export function HomePage() {
               <p className="section__sub">לא רק מתכונים — מערכת שמלווה מהקניות ועד הכף האחרונה.</p>
             </div>
           </div>
+          <Reveal>
           <div className="feature-grid feature-grid--dense">
             <Link to="/studio" className="feature-tile">
               <strong>סטודיו שבת</strong>
@@ -95,6 +110,7 @@ export function HomePage() {
               </span>
             </Link>
           </div>
+          </Reveal>
         </div>
       </section>
 
