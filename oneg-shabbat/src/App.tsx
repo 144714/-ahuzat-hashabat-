@@ -2,11 +2,13 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { CandleAmbiance } from './components/CandleAmbiance'
 import { CommandPalette } from './components/CommandPalette'
+import { FloatingLetters } from './components/FloatingLetters'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { KitchenTimers } from './components/KitchenTimers'
 import { MusicPlayer } from './components/MusicPlayer'
 import { ShabbatLock } from './components/ShabbatLock'
+import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Splash } from './components/Splash'
 import { Starfield } from './components/Starfield'
 import { ToastStack } from './components/ToastStack'
@@ -14,8 +16,10 @@ import { AppStateProvider } from './context/AppState'
 import { BrowsePage } from './pages/BrowsePage'
 import { CollectionsPage } from './pages/CollectionsPage'
 import { FavoritesPage } from './pages/FavoritesPage'
+import { HavdalahPage } from './pages/HavdalahPage'
 import { HomePage } from './pages/HomePage'
 import { LeilShabbatPage } from './pages/LeilShabbatPage'
+import { PlaceCardsPage } from './pages/PlaceCardsPage'
 import { PlannerPage } from './pages/PlannerPage'
 import { RecipePage } from './pages/RecipePage'
 import { RoulettePage } from './pages/RoulettePage'
@@ -37,6 +41,8 @@ function AppRoutes() {
   return (
     <>
       <Starfield />
+      <FloatingLetters />
+      <div className="site-vignette" />
       <ScrollToTop />
       <Header />
       <ShabbatLock />
@@ -55,12 +61,15 @@ function AppRoutes() {
           <Route path="/seudah" element={<SeudahPrintPage />} />
           <Route path="/leil" element={<LeilShabbatPage />} />
           <Route path="/table" element={<TablePage />} />
+          <Route path="/havdalah" element={<HavdalahPage />} />
+          <Route path="/places" element={<PlaceCardsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Footer />
       <ToastStack />
       <CommandPalette />
+      <ShortcutsHelp />
       <CandleAmbiance />
       <KitchenTimers />
       <MusicPlayer />

@@ -6,3 +6,5 @@ Tracks used:
 - lecha-dodi.mp3 (lechadodimizmorledavid)
 - tzama.mp3 (TsamaLechaNafshi2)
 - kol-haolam.mp3 (kolhaolam)
+- shalom-aleichem-ish.mp3 (AllTheWorldIsHoly)
+- emet.mp3 (emet)

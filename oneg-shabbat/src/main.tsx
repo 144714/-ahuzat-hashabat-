@@ -6,6 +6,7 @@ import './index.css'
 import './edge.css'
 import './hasidic-dark.css'
 import './mad.css'
+import './layers.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

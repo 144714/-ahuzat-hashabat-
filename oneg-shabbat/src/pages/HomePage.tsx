@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { categories, getFeaturedRecipes, recipes } from '../data'
 import { RecipeCard } from '../components/RecipeCard'
+import { MomentRecipe } from '../components/MomentRecipe'
 import { Reveal } from '../components/Reveal'
 import { ShabbatClock } from '../components/ShabbatClock'
 import { useAppState } from '../context/AppState'
@@ -48,9 +49,17 @@ export function HomePage() {
           </div>
           <div className="mega-stat">
             <span>{recipes.length} מתכונים</span>
-            <span>טקס מודרך</span>
-            <span>ניגונים ברקע</span>
-            <span>שולחן אינטראקטיבי</span>
+            <span>טקס + הבדלה</span>
+            <span>5 ניגונים + ויזואלייזר</span>
+            <span>שולחן + כרטיסי מקום</span>
+          </div>
+          <div className="layer-chip-row">
+            <span className="layer-chip">שכבת כוכבים</span>
+            <span className="layer-chip">שכבת אותיות</span>
+            <span className="layer-chip">שכבת וינייט</span>
+            <span className="layer-chip">שכבת נרות</span>
+            <span className="layer-chip">שכבת ניגונים</span>
+            <span className="layer-chip">? לקיצורים</span>
           </div>
         </div>
       </section>
@@ -71,6 +80,9 @@ export function HomePage() {
           <Reveal delay={80}>
             <ShabbatClock />
           </Reveal>
+          <Reveal delay={120}>
+            <MomentRecipe />
+          </Reveal>
         </div>
       </section>
 
@@ -88,9 +100,17 @@ export function HomePage() {
               <strong>טקס ליל שבת</strong>
               <span>מהנרות עד ברכת המזון — מודרך ומואר</span>
             </Link>
+            <Link to="/havdalah" className="feature-tile">
+              <strong>הבדלה</strong>
+              <span>יין, בשמים ואור קלוע למוצאי שבת</span>
+            </Link>
             <Link to="/table" className="feature-tile">
               <strong>השולחן החי</strong>
               <span>סעודה עגולה עם המנות שלכם סביב האור</span>
+            </Link>
+            <Link to="/places" className="feature-tile">
+              <strong>כרטיסי מקום</strong>
+              <span>שמות ליד הצלחות — מוכנים להדפסה</span>
             </Link>
             <Link to="/studio" className="feature-tile">
               <strong>סטודיו שבת</strong>

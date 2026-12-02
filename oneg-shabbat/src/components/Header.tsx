@@ -66,8 +66,14 @@ export function Header() {
           <NavLink to="/leil" onClick={() => setMenuOpen(false)}>
             ליל שבת
           </NavLink>
+          <NavLink to="/havdalah" onClick={() => setMenuOpen(false)}>
+            הבדלה
+          </NavLink>
           <NavLink to="/table" onClick={() => setMenuOpen(false)}>
             שולחן
+          </NavLink>
+          <NavLink to="/places" onClick={() => setMenuOpen(false)}>
+            מקומות
           </NavLink>
           <NavLink to="/browse" onClick={() => setMenuOpen(false)}>
             מתכונים

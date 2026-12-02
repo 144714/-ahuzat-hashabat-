@@ -25,4 +25,16 @@ export const onegPlaylist: Track[] = [
     artist: 'kaphtziel · שמחת שבת',
     src: '/music/kol-haolam.mp3',
   },
+  {
+    id: 'holy-world',
+    title: 'כל העולם קדוש',
+    artist: 'kaphtziel · השראה',
+    src: '/music/shalom-aleichem-ish.mp3',
+  },
+  {
+    id: 'emet',
+    title: 'אמת',
+    artist: 'kaphtziel · ניגון עמוק',
+    src: '/music/emet.mp3',
+  },
 ]
