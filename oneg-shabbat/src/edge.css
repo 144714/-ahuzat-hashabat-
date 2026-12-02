@@ -159,11 +159,24 @@ h3,
   display: grid;
   place-content: center;
   gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
   background:
     radial-gradient(circle at 50% 40%, rgba(196, 160, 106, 0.25), transparent 45%),
     #2a171d;
   color: #f7efe4;
-  transition: opacity 0.55s var(--ease-out), visibility 0.55s;
+  font: inherit;
+  transition: opacity 0.28s var(--ease-out), visibility 0.28s;
+}
+
+.splash__hint {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+  animation: riseIn 0.8s var(--ease-out) 0.35s both;
 }
 
 .splash--out {

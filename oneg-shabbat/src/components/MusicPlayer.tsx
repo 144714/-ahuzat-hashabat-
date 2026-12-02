@@ -103,7 +103,7 @@ export function MusicPlayer() {
     <div className={`music-dock ${playing ? 'is-playing' : ''}`}>
       <audio
         ref={audioRef}
-        preload="metadata"
+        preload="none"
         crossOrigin="anonymous"
         onEnded={() => setIndex((i) => (i + 1) % onegPlaylist.length)}
       />
