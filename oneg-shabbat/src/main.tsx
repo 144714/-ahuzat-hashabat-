@@ -5,6 +5,7 @@ import App from './App'
 import './index.css'
 import './edge.css'
 import './hasidic-dark.css'
+import './mad.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

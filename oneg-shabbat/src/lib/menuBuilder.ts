@@ -1,4 +1,4 @@
-import { recipes } from '../data/recipes'
+import { recipes } from '../data'
 import type { CategoryId, Kashrut, Recipe } from '../types'
 
 export type MealSlot =

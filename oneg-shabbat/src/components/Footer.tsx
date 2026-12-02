@@ -12,6 +12,8 @@ export function Footer() {
           </p>
         </div>
         <div className="footer-links">
+          <Link to="/leil">ליל שבת</Link>
+          <Link to="/table">שולחן חי</Link>
           <Link to="/browse">מתכונים</Link>
           <Link to="/studio">סטודיו</Link>
           <Link to="/planner">תפריט</Link>

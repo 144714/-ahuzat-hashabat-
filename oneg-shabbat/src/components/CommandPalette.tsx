@@ -6,6 +6,8 @@ import { useAppState } from '../context/AppState'
 
 const PAGES = [
   { id: 'home', title: 'דף הבית', path: '/', hint: 'ראשי' },
+  { id: 'leil', title: 'טקס ליל שבת', path: '/leil', hint: 'טקס' },
+  { id: 'table', title: 'השולחן החי', path: '/table', hint: 'שולחן' },
   { id: 'browse', title: 'כל המתכונים', path: '/browse', hint: 'מתכונים' },
   { id: 'planner', title: 'מתכנן תפריט', path: '/planner', hint: 'תפריט' },
   { id: 'shopping', title: 'רשימת קניות', path: '/shopping', hint: 'קניות' },

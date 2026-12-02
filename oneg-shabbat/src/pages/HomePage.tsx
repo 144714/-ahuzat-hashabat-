@@ -33,15 +33,24 @@ export function HomePage() {
           <p className="hero__brand">עונג שבת</p>
           <h1 className="hero__headline">השולחן מתמלא ריחות של בית</h1>
           <p className="hero__lead">
-            מערכת שבת בקצה היכולת — מהנרות והזמירות עד התפריט, הקניות והטיימר על האש.
+            טקס נרות, שולחן חי, ניגונים חסידיים, {recipes.length} מתכונים ומערכת שלמה לשבת מושלמת.
           </p>
-          <div className="action-row hero-actions">
-            <Link className="btn" to="/browse">
-              לעיון במתכונים
+          <div className="action-row hero-actions hero-cta-stack">
+            <Link className="btn" to="/leil">
+              היכנסו לליל שבת
             </Link>
-            <Link className="btn btn--ghost light" to="/planner">
-              תכננו את השולחן
+            <Link className="btn btn--ghost light" to="/table">
+              השולחן החי
             </Link>
+            <Link className="btn btn--ghost light" to="/browse">
+              מתכונים
+            </Link>
+          </div>
+          <div className="mega-stat">
+            <span>{recipes.length} מתכונים</span>
+            <span>טקס מודרך</span>
+            <span>ניגונים ברקע</span>
+            <span>שולחן אינטראקטיבי</span>
           </div>
         </div>
       </section>
@@ -75,6 +84,14 @@ export function HomePage() {
           </div>
           <Reveal>
           <div className="feature-grid feature-grid--dense">
+            <Link to="/leil" className="feature-tile">
+              <strong>טקס ליל שבת</strong>
+              <span>מהנרות עד ברכת המזון — מודרך ומואר</span>
+            </Link>
+            <Link to="/table" className="feature-tile">
+              <strong>השולחן החי</strong>
+              <span>סעודה עגולה עם המנות שלכם סביב האור</span>
+            </Link>
             <Link to="/studio" className="feature-tile">
               <strong>סטודיו שבת</strong>
               <span>ציר זמן להכנות, אורחים, נרות והישגים</span>

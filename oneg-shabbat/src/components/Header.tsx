@@ -63,6 +63,12 @@ export function Header() {
         </button>
 
         <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="ניווט ראשי">
+          <NavLink to="/leil" onClick={() => setMenuOpen(false)}>
+            ליל שבת
+          </NavLink>
+          <NavLink to="/table" onClick={() => setMenuOpen(false)}>
+            שולחן
+          </NavLink>
           <NavLink to="/browse" onClick={() => setMenuOpen(false)}>
             מתכונים
           </NavLink>

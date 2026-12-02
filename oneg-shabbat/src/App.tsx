@@ -6,13 +6,16 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { KitchenTimers } from './components/KitchenTimers'
 import { MusicPlayer } from './components/MusicPlayer'
+import { ShabbatLock } from './components/ShabbatLock'
 import { Splash } from './components/Splash'
+import { Starfield } from './components/Starfield'
 import { ToastStack } from './components/ToastStack'
 import { AppStateProvider } from './context/AppState'
 import { BrowsePage } from './pages/BrowsePage'
 import { CollectionsPage } from './pages/CollectionsPage'
 import { FavoritesPage } from './pages/FavoritesPage'
 import { HomePage } from './pages/HomePage'
+import { LeilShabbatPage } from './pages/LeilShabbatPage'
 import { PlannerPage } from './pages/PlannerPage'
 import { RecipePage } from './pages/RecipePage'
 import { RoulettePage } from './pages/RoulettePage'
@@ -20,6 +23,7 @@ import { SeudahPrintPage } from './pages/SeudahPrintPage'
 import { ShoppingPage } from './pages/ShoppingPage'
 import { SpiritPage } from './pages/SpiritPage'
 import { StudioPage } from './pages/StudioPage'
+import { TablePage } from './pages/TablePage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -32,8 +36,10 @@ function ScrollToTop() {
 function AppRoutes() {
   return (
     <>
+      <Starfield />
       <ScrollToTop />
       <Header />
+      <ShabbatLock />
       <main className="page-enter">
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -47,6 +53,8 @@ function AppRoutes() {
           <Route path="/collections" element={<CollectionsPage />} />
           <Route path="/spirit" element={<SpiritPage />} />
           <Route path="/seudah" element={<SeudahPrintPage />} />
+          <Route path="/leil" element={<LeilShabbatPage />} />
+          <Route path="/table" element={<TablePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
