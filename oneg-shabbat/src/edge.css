@@ -210,8 +210,9 @@ h3,
 
 .kit-timers {
   position: fixed;
-  inset-inline-start: 1rem;
-  bottom: 1rem;
+  inset-inline-start: auto;
+  inset-inline-end: 1rem;
+  bottom: 7.5rem;
   z-index: 70;
 }
 

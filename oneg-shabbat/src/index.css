@@ -510,7 +510,8 @@ p {
 
 .step-list li {
   position: relative;
-  padding: 0.9rem 0.9rem 0.9rem 3.1rem;
+  padding-block: 0.9rem;
+  padding-inline: 3.25rem 0.9rem;
   border-bottom: 1px solid var(--line);
 }
 
@@ -518,7 +519,7 @@ p {
   counter-increment: step;
   content: counter(step);
   position: absolute;
-  right: 0;
+  inset-inline-start: 0;
   top: 0.85rem;
   width: 2rem;
   height: 2rem;
@@ -609,7 +610,7 @@ p {
   }
 
   .hero__content {
-    padding-bottom: 3rem;
+    padding-bottom: 12rem;
   }
 
   .detail-panel {
@@ -617,7 +618,7 @@ p {
   }
 
   .step-list li {
-    padding-right: 2.9rem;
+    padding-inline: 3.25rem 0.9rem;
   }
 }
 

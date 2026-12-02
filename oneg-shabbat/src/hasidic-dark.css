@@ -133,11 +133,12 @@ body::before {
   width: min(360px, calc(100vw - 2rem));
   padding: 0.9rem 1rem;
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(55, 30, 36, 0.96), rgba(22, 14, 18, 0.96));
+  background: linear-gradient(145deg, rgba(28, 16, 20, 0.98), rgba(14, 8, 10, 0.99));
   border: 1px solid rgba(212, 176, 106, 0.3);
   box-shadow: var(--shadow);
   display: grid;
   gap: 0.65rem;
+  backdrop-filter: blur(16px);
 }
 
 .music-dock.is-playing {
@@ -153,10 +154,15 @@ body::before {
   display: block;
   font-family: var(--font-display);
   font-size: 1.05rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .music-dock__meta small {
   color: var(--ink-soft);
+  display: block;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .music-dock__controls {
@@ -192,7 +198,9 @@ body::before {
 }
 
 .kit-timers {
-  inset-inline-start: 1rem;
+  /* Same side as music dock so hero CTAs stay clear in RTL */
+  inset-inline-start: auto;
+  inset-inline-end: 1rem;
   bottom: 7.5rem;
 }
 
@@ -220,8 +228,12 @@ body::before {
     inset-inline: 0.65rem;
     bottom: 0.65rem;
     width: auto;
+    max-height: 38vh;
+    overflow: auto;
   }
   .kit-timers {
-    bottom: 9.5rem;
+    inset-inline-start: auto;
+    inset-inline-end: 0.65rem;
+    bottom: calc(0.65rem + min(38vh, 200px) + 0.55rem);
   }
 }
