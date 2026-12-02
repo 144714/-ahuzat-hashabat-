@@ -1,0 +1,240 @@
+/* Extra atmospheric layers */
+
+.site-vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.45));
+}
+
+.float-letters {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.float-letters span {
+  position: absolute;
+  font-family: var(--font-display);
+  color: rgba(240, 215, 160, 0.045);
+  font-size: clamp(1.6rem, 4.5vw, 3rem);
+  top: calc(10% + var(--i) * 7%);
+  inset-inline-start: calc(4% + var(--i) * 8%);
+  animation: letterDrift calc(14s + var(--i) * 1.2s) ease-in-out infinite alternate;
+  user-select: none;
+}
+
+@keyframes letterDrift {
+  from {
+    transform: translateY(0) rotate(-6deg);
+  }
+  to {
+    transform: translateY(-28px) rotate(6deg);
+  }
+}
+
+.music-viz {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Keep page content above decorative layers; clear space for docks */
+.site-header,
+main.page-enter,
+.site-footer {
+  position: relative;
+  z-index: 3;
+}
+
+main.page-enter {
+  padding-bottom: 10rem;
+}
+
+.site-footer {
+  padding-bottom: 11rem;
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    padding-bottom: 13rem;
+  }
+}
+
+.music-dock__meta strong,
+.music-dock__meta small,
+.kit-timers__panel li span,
+.feature-tile strong,
+.feature-tile span,
+.moment-card h3,
+.recipe-card h3,
+.section__title,
+.hero__headline,
+.hero__lead {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.music-dock__meta {
+  min-width: 0;
+}
+
+.kit-timers__panel {
+  max-height: min(50vh, 360px);
+  overflow: auto;
+}
+
+@media (max-width: 700px) {
+  main.page-enter {
+    padding-bottom: 11rem;
+  }
+
+  .moment-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .mega-stat {
+    gap: 0.45rem;
+  }
+
+  .mega-stat span {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .hasidic-ribbon {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .music-dock__controls {
+    gap: 0.35rem;
+  }
+
+  .music-dock__controls .btn {
+    padding-inline: 0.7rem;
+  }
+}
+
+.moment-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 22px;
+  border: 1px solid rgba(212, 176, 106, 0.28);
+  background: linear-gradient(120deg, rgba(90, 35, 50, 0.4), rgba(30, 20, 24, 0.9));
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.moment-card h3 {
+  font-size: 1.5rem;
+  color: #f0d7a0;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.moment-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.place-card {
+  position: relative;
+  text-align: center;
+  padding: 1.5rem 1rem 1.75rem;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 176, 106, 0.35);
+  background:
+    linear-gradient(160deg, rgba(48, 30, 36, 0.95), rgba(22, 14, 18, 0.96));
+  min-height: 180px;
+}
+
+.place-card h2 {
+  font-size: 1.7rem;
+  color: #f0d7a0;
+  margin: 0.5rem 0;
+}
+
+.place-ornament {
+  width: 48px;
+  height: 2px;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(90deg, transparent, #d4b06a, transparent);
+}
+
+.havdalah-flame {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 18px;
+  height: 70px;
+  transform: translateX(-50%);
+  border-radius: 40%;
+  background: linear-gradient(#fff4cc, #f0a020 40%, #8b2e45);
+  box-shadow: 0 0 40px rgba(240, 160, 32, 0.55);
+  animation: flicker 1.4s ease-in-out infinite;
+}
+
+.shortcuts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.shortcuts-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.layer-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0;
+}
+
+.layer-chip {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 176, 106, 0.25);
+  color: #e8d7c0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 700px) {
+  .moment-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .place-card {
+    break-inside: avoid;
+    background: #fff;
+    color: #221c19;
+    border-color: #ccc;
+  }
+  .place-card h2 {
+    color: #5c2a3a;
+  }
+}

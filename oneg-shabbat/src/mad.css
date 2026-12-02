@@ -1,0 +1,301 @@
+/* Cinematic Hasidic spectacle layer */
+
+.starfield {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.starfield span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #f0d7a0;
+  opacity: 0.35;
+  top: calc(3% * var(--i));
+  inset-inline-start: calc(4% * var(--i) + 8%);
+  animation: twinkle calc(2s + var(--i) * 0.12s) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.6);
+  }
+}
+
+.shabbat-lock {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: center;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  background: linear-gradient(90deg, #5c1c2d, #3a2a1c);
+  color: #f4ead8;
+  border-bottom: 1px solid rgba(240, 215, 160, 0.25);
+  text-align: center;
+}
+
+.leil {
+  position: relative;
+  min-height: 80vh;
+  padding: 3rem 0 4rem;
+  overflow: hidden;
+}
+
+.leil__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(139, 46, 69, 0.25), transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(212, 176, 106, 0.08), transparent 30%),
+    linear-gradient(#0a0709, #160e12 60%, #120c10);
+  z-index: 0;
+}
+
+.leil__sky.is-lit {
+  background:
+    radial-gradient(ellipse at 50% 85%, rgba(212, 176, 106, 0.2), transparent 45%),
+    linear-gradient(#120a0d, #1a1014 55%, #140e12);
+}
+
+.leil__content {
+  position: relative;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #f0d7a0;
+  border-radius: 50%;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.star.s1 { top: 12%; inset-inline-start: 18%; }
+.star.s2 { top: 22%; inset-inline-end: 24%; animation-delay: 0.5s; }
+.star.s3 { top: 40%; inset-inline-start: 70%; animation-delay: 1s; }
+.star.s4 { top: 16%; inset-inline-start: 48%; animation-delay: 1.4s; }
+
+.leil__candles {
+  position: absolute;
+  bottom: 8%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2.5rem;
+  opacity: 0.25;
+  transition: opacity 0.8s ease;
+}
+.leil__candles.on { opacity: 1; }
+.leil__candles i {
+  display: block;
+  width: 14px;
+  height: 56px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(#f7e7c2, #d4b06a 40%, #8b2e45);
+  position: relative;
+  box-shadow: 0 0 30px rgba(212, 176, 106, 0.45);
+}
+.leil__candles i::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 12px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 50% 30%, #fff6d0, #f0a84a 55%, transparent 75%);
+  animation: flicker 1.6s ease-in-out infinite;
+}
+
+.leil-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin: 1.25rem 0 1.5rem;
+}
+.leil-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #8b2e45, #d4b06a);
+  transition: width 0.35s ease;
+}
+
+.leil-card {
+  background: linear-gradient(160deg, rgba(48, 30, 36, 0.95), rgba(22, 14, 18, 0.92));
+  border: 1px solid rgba(212, 176, 106, 0.25);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  animation: riseIn 0.55s ease;
+}
+.leil-card h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: #f0d7a0;
+  margin: 0.35rem 0 0.75rem;
+}
+.leil-body {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  color: #e8d7c0;
+  margin-bottom: 1.25rem;
+  max-width: 36rem;
+}
+
+.leil-nav {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.leil-menu {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 176, 106, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+}
+.leil-menu h3 {
+  color: #d4b06a;
+  margin-bottom: 0.75rem;
+}
+.leil-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.leil-menu li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.living-table {
+  display: grid;
+  place-items: center;
+  padding: 1rem 0 2rem;
+}
+
+.living-table__cloth {
+  position: relative;
+  width: min(560px, 92vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(80, 40, 48, 0.95), rgba(24, 14, 18, 0.98) 65%),
+    #1a1014;
+  border: 2px solid rgba(212, 176, 106, 0.35);
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.45),
+    0 0 80px rgba(139, 46, 69, 0.25);
+}
+
+.living-table.is-lit .living-table__cloth {
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.35),
+    0 0 100px rgba(212, 176, 106, 0.22);
+}
+
+.living-table__center {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+}
+.living-table__center strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #f0d7a0;
+}
+.living-table__center span {
+  color: #cbb79a;
+  font-size: 0.9rem;
+}
+
+.table-seat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92px;
+  transform: rotate(var(--a)) translateY(-210px) rotate(calc(-1 * var(--a)));
+  text-align: center;
+}
+
+.table-seat img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 176, 106, 0.45);
+  margin-inline: auto;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.table-seat.has-dish:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.table-seat em {
+  display: block;
+  margin-top: 0.25rem;
+  font-style: normal;
+  font-size: 0.78rem;
+  color: #f0d7a0;
+}
+
+.table-seat small {
+  color: #8a7a6a;
+  font-size: 0.72rem;
+}
+
+.hero-cta-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.mega-stat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.mega-stat span {
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 176, 106, 0.25);
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.85rem;
+  color: #e8d7c0;
+}
+
+@media (max-width: 700px) {
+  .table-seat {
+    width: 74px;
+    transform: rotate(var(--a)) translateY(-155px) rotate(calc(-1 * var(--a)));
+  }
+  .table-seat img {
+    width: 56px;
+    height: 56px;
+  }
+}
