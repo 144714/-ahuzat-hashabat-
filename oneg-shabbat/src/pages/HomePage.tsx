@@ -63,7 +63,7 @@ export function HomePage() {
             <div className="hasidic-ribbon">
               <p>
                 אווירה חסידית · לחצו <strong>נגנו</strong> לניגונים · הדליקו <strong>נרות</strong> ·{' '}
-                <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> לחיפוש
+                <kbd>שליטה</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> לחיפוש
               </p>
               <Link className="btn btn--ghost" to="/spirit">
                 ברכות וזמירות

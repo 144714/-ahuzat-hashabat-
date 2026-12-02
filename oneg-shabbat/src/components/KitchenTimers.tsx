@@ -13,7 +13,7 @@ export function KitchenTimers() {
   const [open, setOpen] = useState(false)
   const [timers, setTimers] = useState<Timer[]>([])
   const [mins, setMins] = useState(10)
-  const [label, setLabel] = useState('טיימר מטבח')
+  const [label, setLabel] = useState('שעון עצר למטבח')
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -22,7 +22,7 @@ export function KitchenTimers() {
           if (!t.running || t.remaining <= 0) return t
           const remaining = t.remaining - 1
           if (remaining === 0) {
-            queueMicrotask(() => toast(`הטיימר הסתיים: ${t.label}`))
+            queueMicrotask(() => toast(`שעון העצר הסתיים: ${t.label}`))
             try {
               const ctx = new AudioContext()
               const o = ctx.createOscillator()
@@ -37,7 +37,7 @@ export function KitchenTimers() {
                 void ctx.close()
               }, 350)
             } catch {
-              /* ignore */
+              /* התעלמות */
             }
           }
           return { ...t, remaining, running: remaining > 0 }
@@ -52,7 +52,7 @@ export function KitchenTimers() {
       ...prev,
       {
         id: `t-${Date.now()}`,
-        label: label.trim() || 'טיימר',
+        label: label.trim() || 'שעון עצר',
         remaining: Math.max(1, mins) * 60,
         running: true,
       },
@@ -65,17 +65,18 @@ export function KitchenTimers() {
   return (
     <div className={`kit-timers ${open ? 'is-open' : ''}`}>
       <button type="button" className="kit-timers__fab" onClick={() => setOpen((o) => !o)}>
-        טיימרים{active.length ? ` (${active.length})` : ''}
+        שעוני עצר{active.length ? ` (${active.length})` : ''}
       </button>
       {open ? (
         <div className="kit-timers__panel">
-          <h3>טיימרי מטבח</h3>
+          <h3>שעוני עצר למטבח</h3>
           <div className="kit-timers__form">
             <input
               className="field"
               value={label}
               onChange={(e) => setLabel(e.target.value)}
-              placeholder="שם"
+              placeholder="שם לשעון העצר"
+              aria-label="שם לשעון העצר"
             />
             <input
               className="field"
@@ -84,6 +85,7 @@ export function KitchenTimers() {
               max={240}
               value={mins}
               onChange={(e) => setMins(Number(e.target.value))}
+              aria-label="דקות"
             />
             <button type="button" className="btn" onClick={add}>
               הוספה

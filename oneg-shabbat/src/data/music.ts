@@ -5,36 +5,36 @@ export interface Track {
   src: string
 }
 
-/** CC BY-NC-SA 3.0 — Kaphtziel album on Internet Archive */
+/** ניגונים ברישיון ייחוס־לא־מסחרי־שיתוף־זהה 3.0 — אלבום קפטזיאל בארכיון האינטרנט */
 export const onegPlaylist: Track[] = [
   {
     id: 'lecha-dodi',
     title: 'לכה דודי / מזמור לדוד',
-    artist: 'kaphtziel · ניגון לשבת',
+    artist: 'קפטזיאל · ניגון לשבת',
     src: '/music/lecha-dodi.mp3',
   },
   {
     id: 'tzama',
     title: 'צמאה לך נפשי',
-    artist: 'kaphtziel · ניגון חסידי',
+    artist: 'קפטזיאל · ניגון חסידי',
     src: '/music/tzama.mp3',
   },
   {
     id: 'kol-haolam',
     title: 'כל העולם כולו',
-    artist: 'kaphtziel · שמחת שבת',
+    artist: 'קפטזיאל · שמחת שבת',
     src: '/music/kol-haolam.mp3',
   },
   {
     id: 'holy-world',
     title: 'כל העולם קדוש',
-    artist: 'kaphtziel · השראה',
+    artist: 'קפטזיאל · השראה',
     src: '/music/shalom-aleichem-ish.mp3',
   },
   {
     id: 'emet',
     title: 'אמת',
-    artist: 'kaphtziel · ניגון עמוק',
+    artist: 'קפטזיאל · ניגון עמוק',
     src: '/music/emet.mp3',
   },
 ]

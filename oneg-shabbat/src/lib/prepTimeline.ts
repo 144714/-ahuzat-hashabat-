@@ -22,7 +22,7 @@ export interface TimelineItem {
   label: string
 }
 
-/** Build a backwards schedule ending at candle lighting (offset 0). */
+/** לוח זמנים לאחור שמסתיים בהדלקת נרות (היסט 0). */
 export function buildFridayTimeline(menu: PlannedMenu): TimelineItem[] {
   const ids = Object.values(menu.friday).filter(Boolean) as string[]
   const recipes = ids

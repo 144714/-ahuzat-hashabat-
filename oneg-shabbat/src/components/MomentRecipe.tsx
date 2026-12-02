@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { recipes } from '../data'
 
-/** Time-of-week suggestion layer */
+/** הצעת מתכון לפי זמן בשבוע */
 export function MomentRecipe() {
   const day = new Date().getDay()
   const hour = new Date().getHours()

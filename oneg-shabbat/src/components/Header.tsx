@@ -29,7 +29,7 @@ export function Header() {
           <input
             className="field"
             type="search"
-            placeholder={`חיפוש ב־${recipes.length} מתכונים · Ctrl/⌘ K`}
+            placeholder={`חיפוש ב־${recipes.length} מתכונים · שליטה/⌘+K`}
             value={q}
             onChange={(e) => {
               setQ(e.target.value)

@@ -72,7 +72,7 @@ export function CookMode({ recipe, factor, onClose }: Props) {
         <strong>{recipe.title}</strong>
         <div className="cook-timer">
           <button type="button" className="btn btn--ghost light" onClick={() => setRunning((r) => !r)}>
-            {running ? 'השהה' : 'התחל טיימר'}
+            {running ? 'השהה' : 'התחל שעון עצר'}
           </button>
           <span>
             {mm}:{ss}
@@ -88,7 +88,7 @@ export function CookMode({ recipe, factor, onClose }: Props) {
       <div className="cook-progress" style={{ width: `${progress}%` }} />
       <div className="cook-mode__body">
         <aside>
-          <h3>מצרכים {factor !== 1 ? `(×${factor})` : ''}</h3>
+          <h3>מצרכים {factor !== 1 ? `(פי ${factor})` : ''}</h3>
           <ul>
             {ingredients.map((ing) => (
               <li key={ing}>{ing}</li>

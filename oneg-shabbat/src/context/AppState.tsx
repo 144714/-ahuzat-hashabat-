@@ -298,6 +298,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
 export function useAppState() {
   const ctx = useContext(AppStateContext)
-  if (!ctx) throw new Error('useAppState must be used within AppStateProvider')
+  if (!ctx) throw new Error('יש לעטוף את הרכיב ב־AppStateProvider')
   return ctx
 }

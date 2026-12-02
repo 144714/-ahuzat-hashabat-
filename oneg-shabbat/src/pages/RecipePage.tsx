@@ -75,7 +75,7 @@ export function RecipePage() {
         toast('הקישור הועתק')
       }
     } catch {
-      /* user cancelled */
+      /* המשתמש ביטל */
     }
   }
 
@@ -159,7 +159,7 @@ export function RecipePage() {
                   className={`chip-btn ${factor === f ? 'is-active' : ''}`}
                   onClick={() => setFactor(f)}
                 >
-                  ×{f}
+                  פי {f}
                 </button>
               ))}
             </div>

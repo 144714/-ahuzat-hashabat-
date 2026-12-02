@@ -47,7 +47,7 @@ export function RecipeFilters({
         onChange={(e) => onKashrutChange(e.target.value as Kashrut | 'all')}
         aria-label="סינון לפי כשרות"
       >
-        <option value="all">בשרי / חלבי / פרווה</option>
+        <option value="all">כל סוגי הכשרות</option>
         <option value="בשרי">בשרי</option>
         <option value="חלבי">חלבי</option>
         <option value="פרווה">פרווה</option>

@@ -26,7 +26,7 @@ export function CollectionsPage() {
       const slot = SLOT_ORDER[i]
       if (slot) menu.friday[slot] = rid
     })
-    // Saturday gets a shifted subset
+    // לשבת — תת־קבוצה מוזחת
     col.recipeIds.slice(0, 6).forEach((rid, i) => {
       const slot = SLOT_ORDER[i]
       if (slot) menu.saturday[slot] = rid

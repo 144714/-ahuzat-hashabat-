@@ -1,6 +1,6 @@
 import { useAppState } from '../context/AppState'
 
-/** Soft visual candlefield for Hasidic night ambiance. */
+/** שדה נרות רך לאווירה חסידית. */
 export function CandleAmbiance() {
   const { candlelight } = useAppState()
   if (!candlelight) return null

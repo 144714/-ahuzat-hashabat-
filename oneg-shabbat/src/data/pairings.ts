@@ -1,14 +1,14 @@
-/** Soft wine / drink pairing hints by recipe id or category fallback. */
+/** הצעות לזיווג יין/משקה לפי מזהה מתכון או קטגוריה. */
 export const wineByRecipe: Record<string, string> = {
-  brisket: 'קברנה / מרלו יבש — טאנין שעומד מול הצלי',
-  'roast-chicken': 'שרדונה מעושן קלות או רוזה יבש',
+  brisket: 'יין קברנה או מרלו יבש — טאנין שעומד מול הצלי',
+  'roast-chicken': 'יין שרדונה מעושן קלות או רוזה יבש',
   'chicken-paprikash': 'יין אדום קליל או בירה כהה קרה',
   'meatballs-sauce': 'יין שולחן אדום פשוט וטוב',
-  'salmon-honey-mustard': 'ריזלינג יבש או סוביניון בלאן',
+  'salmon-honey-mustard': 'יין ריזלינג יבש או סוביניון בלאן',
   'gefilte-fish': 'יין לבן חצי־יבש וקר מאוד',
   'cholent-classic': 'יין אדום מלא גוף — או תה חזק אחרי',
-  'chocolate-babka': 'יין קינוח / פורט / קפה שחור',
-  'honey-cake': 'תה ארל גריי או מוסקט קל',
+  'chocolate-babka': 'יין קינוח / יין מתוק כהה / קפה שחור',
+  'honey-cake': 'תה ברגמוט או מוסקט קל',
   'kiddush-wine': 'הכוס עצמה היא הזיווג',
 }
 

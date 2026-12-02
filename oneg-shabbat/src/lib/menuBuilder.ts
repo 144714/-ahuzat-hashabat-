@@ -35,7 +35,7 @@ export function pickRandom<T>(arr: T[]): T | undefined {
   return arr[Math.floor(Math.random() * arr.length)]
 }
 
-/** Build a balanced Shabbat table; prefer parve around dairy or meat consistency. */
+/** בניית שולחן שבת מאוזן; העדפת פרווה סביב חלבי או עקביות בשרית. */
 export function generateSmartMenu(preference: Kashrut | 'mixed' = 'mixed'): PlannedMenu {
   const menu = emptyMenu()
   const used = new Set<string>()
@@ -67,7 +67,7 @@ export function generateSmartMenu(preference: Kashrut | 'mixed' = 'mixed'): Plan
         kashrut = mainKashrut === 'חלבי' ? 'חלבי' : 'any'
       else if (mainKashrut === 'חלבי') kashrut = 'any'
 
-      // Keep dairy mains with dairy/parve desserts only
+      // שמירת עיקריות חלביות עם קינוחים חלביים/פרווה בלבד
       if (slot.id === 'dessert' && mainKashrut === 'בשרי') kashrut = 'פרווה' as Kashrut
       if (slot.id === 'dessert' && mainKashrut === 'חלבי') kashrut = 'any'
       if (slot.id === 'challah' || slot.id === 'drink' || slot.id === 'salad') kashrut = 'any'

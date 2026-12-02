@@ -3,7 +3,7 @@ import { cities } from '../data/cities'
 import { useAppState } from '../context/AppState'
 import { fetchShabbatTimes } from '../lib/shabbat'
 
-/** Soft banner when Shabbat has entered for the selected city. */
+/** באנר עדין כשנכנסה שבת לפי העיר שנבחרה. */
 export function ShabbatLock() {
   const { cityId, setCandlelight } = useAppState()
   const [active, setActive] = useState(false)

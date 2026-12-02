@@ -43,7 +43,7 @@ export async function fetchShabbatTimes(geonameid: number): Promise<ShabbatTimes
   }
 }
 
-/** @deprecated use fetchShabbatTimes */
+/** ישן — השתמשו ב־fetchShabbatTimes */
 export function fetchJerusalemShabbat() {
   return fetchShabbatTimes(281184)
 }

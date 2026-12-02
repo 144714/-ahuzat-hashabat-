@@ -1,4 +1,4 @@
-/** Decorative night sky for Hasidic dark ambiance */
+/** שמי לילה דקורטיביים לאווירה חסידית אפלה */
 export function Starfield() {
   return (
     <div className="starfield" aria-hidden>

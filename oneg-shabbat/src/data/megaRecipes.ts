@@ -763,8 +763,8 @@ export const megaRecipes: Recipe[] = [
   },
   {
     id: 'mega-ch-everything',
-    title: 'חלה Everything',
-    blurb: 'שומשום, בצל יבש ושום גבישי.',
+    title: 'חלה עם תערובת זרעים',
+    blurb: 'שומשום, בצל יבש ושום גבישי — התערובת המלאה.',
     category: 'challah',
     kashrut: 'פרווה',
     style: 'מסורתי',
@@ -779,13 +779,13 @@ export const megaRecipes: Recipe[] = [
       'ביצים',
       'מלח',
       'מים פושרים',
-      'מרכיבים ייעודיים לחלה Everything',
+      'מרכיבים ייעודיים לחלה עם תערובת זרעים',
     ],
     steps: [
       'מערבבים יבשים עם נוזלים ולשים עד בצק חלק.',
       'מתפיחים עד הכפלת נפח.',
       'מעצבים, מתפיחים שוב ואופים בתנור שחומם מראש.',
-      'התאימו תיבול ומרקם לאופי של חלה Everything.',
+      'התאימו תיבול ומרקם לאופי של חלה עם תערובת זרעים.',
     ],
     tips: [
       'שמרו על התפחה חמה ולא יבשה.',
@@ -797,7 +797,7 @@ export const megaRecipes: Recipe[] = [
       'שבת',
     ],
     image: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'מאפייה לשבת — חלה Everything',
+    imageAlt: 'מאפייה לשבת — חלה עם תערובת זרעים',
   },
   {
     id: 'mega-ch-date-sweet',

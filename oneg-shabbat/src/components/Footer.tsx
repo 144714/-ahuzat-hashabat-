@@ -10,7 +10,9 @@ export function Footer() {
           <p>
             {recipes.length} מתכונים · אווירה חסידית · ניגונים ונרות — הכל לשולחן השבת.
           </p>
-          <p className="muted">ניגונים: kaphtziel (CC BY-NC-SA) · Ctrl/⌘ K לחיפוש מהיר</p>
+          <p className="muted">
+            ניגונים: קפטזיאל (רישיון ייחוס־לא־מסחרי־שיתוף־זהה) · שליטה/⌘+K לחיפוש מהיר
+          </p>
         </div>
         <div className="footer-links">
           <Link to="/browse">מתכונים</Link>

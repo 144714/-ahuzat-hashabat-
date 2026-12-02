@@ -98,7 +98,7 @@ export function CommandPalette() {
         <input
           className="field"
           autoFocus
-          placeholder="חפשו מתכון, עמוד או פעולה… (Ctrl/⌘ K)"
+          placeholder="חפשו מתכון, עמוד או פעולה… (שליטה/⌘+K)"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => {
