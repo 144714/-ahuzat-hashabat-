@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { categories, recipes } from '../data'
 import type { CategoryId, Recipe } from '../types'
 import { pickRandom } from '../lib/menuBuilder'
+import { useAppState } from '../context/AppState'
 
 export function RoulettePage() {
+  const { unlock } = useAppState()
   const [spinning, setSpinning] = useState(false)
   const [picked, setPicked] = useState<Recipe | null>(null)
   const [category, setCategory] = useState<CategoryId | 'all'>('all')
@@ -30,6 +32,7 @@ export function RoulettePage() {
         setPicked(finalPick)
         setFlash(finalPick?.title ?? '')
         setSpinning(false)
+        unlock('roulette')
       }
     }, 70)
   }

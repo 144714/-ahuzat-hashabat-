@@ -59,18 +59,34 @@ export function HomePage() {
               <p className="section__sub">לא רק מתכונים — מערכת שמלווה מהקניות ועד הכף האחרונה.</p>
             </div>
           </div>
-          <div className="feature-grid">
+          <div className="feature-grid feature-grid--dense">
+            <Link to="/studio" className="feature-tile">
+              <strong>סטודיו שבת</strong>
+              <span>ציר זמן להכנות, אורחים, נרות והישגים</span>
+            </Link>
             <Link to="/planner" className="feature-tile">
               <strong>מתכנן תפריט חכם</strong>
               <span>שישי + שבת עם איזון כשרות ומחולל אוטומטי</span>
+            </Link>
+            <Link to="/collections" className="feature-tile">
+              <strong>אוספים מוכנים</strong>
+              <span>אשכנזי, מודרני, חמין, חלבי ועוד</span>
             </Link>
             <Link to="/shopping" className="feature-tile">
               <strong>רשימת קניות</strong>
               <span>איחוד מצרכים, סימון, העתקה והדפסה</span>
             </Link>
+            <Link to="/spirit" className="feature-tile">
+              <strong>ברכות וזמירות</strong>
+              <span>נרות, קידוש, שלום עליכם והקראה</span>
+            </Link>
             <Link to="/roulette" className="feature-tile">
               <strong>רולטת שבת</strong>
               <span>כשאין השראה — הספינים מחליטים</span>
+            </Link>
+            <Link to="/seudah" className="feature-tile">
+              <strong>כרטיס סעודה</strong>
+              <span>הדפסת תפריט מעוצב לשולחן</span>
             </Link>
             <Link to="/favorites" className="feature-tile">
               <strong>השולחן שלי</strong>

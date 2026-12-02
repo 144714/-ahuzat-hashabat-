@@ -4,9 +4,10 @@ import { useAppState } from '../context/AppState'
 import { recipes } from '../data'
 
 export function Header() {
-  const { shopping, favorites } = useAppState()
+  const { shopping, favorites, candlelight, setCandlelight } = useAppState()
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const suggestions =
     q.trim().length < 1
@@ -20,7 +21,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="brand-mark">
+        <Link to="/" className="brand-mark" onClick={() => setMenuOpen(false)}>
           עונג שבת
         </Link>
 
@@ -28,7 +29,7 @@ export function Header() {
           <input
             className="field"
             type="search"
-            placeholder="חיפוש מהיר…"
+            placeholder="חיפוש · או Ctrl/⌘ K"
             value={q}
             onChange={(e) => {
               setQ(e.target.value)
@@ -52,16 +53,45 @@ export function Header() {
           ) : null}
         </div>
 
-        <nav className="nav-links" aria-label="ניווט ראשי">
-          <NavLink to="/browse">מתכונים</NavLink>
-          <NavLink to="/planner">תפריט</NavLink>
-          <NavLink to="/shopping">
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label="תפריט"
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          תפריט
+        </button>
+
+        <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="ניווט ראשי">
+          <NavLink to="/browse" onClick={() => setMenuOpen(false)}>
+            מתכונים
+          </NavLink>
+          <NavLink to="/planner" onClick={() => setMenuOpen(false)}>
+            תפריט
+          </NavLink>
+          <NavLink to="/studio" onClick={() => setMenuOpen(false)}>
+            סטודיו
+          </NavLink>
+          <NavLink to="/collections" onClick={() => setMenuOpen(false)}>
+            אוספים
+          </NavLink>
+          <NavLink to="/shopping" onClick={() => setMenuOpen(false)}>
             קניות{pendingShop ? <em className="badge">{pendingShop}</em> : null}
           </NavLink>
-          <NavLink to="/roulette">רולטה</NavLink>
-          <NavLink to="/favorites">
+          <NavLink to="/spirit" onClick={() => setMenuOpen(false)}>
+            זמירות
+          </NavLink>
+          <NavLink to="/favorites" onClick={() => setMenuOpen(false)}>
             שלי{favorites.length ? <em className="badge">{favorites.length}</em> : null}
           </NavLink>
+          <button
+            type="button"
+            className={`candle-toggle ${candlelight ? 'is-on' : ''}`}
+            onClick={() => setCandlelight(!candlelight)}
+            title="מצב נרות"
+          >
+            נרות
+          </button>
         </nav>
       </div>
     </header>

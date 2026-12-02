@@ -5,6 +5,7 @@ import { useAppState } from '../context/AppState'
 import { CookMode } from '../components/CookMode'
 import { RecipeCard } from '../components/RecipeCard'
 import { relatedRecipes, scaleIngredientLine } from '../lib/menuBuilder'
+import { findSubs } from '../data/substitutions'
 
 export function RecipePage() {
   const { id } = useParams()
@@ -17,8 +18,10 @@ export function RecipePage() {
     setNote,
     addShopFromIngredients,
     toast,
+    guests,
   } = useAppState()
 
+  const guestFactor = Math.round((guests / 6) * 100) / 100
   const [factor, setFactor] = useState(1)
   const [cookOpen, setCookOpen] = useState(false)
   const [pantry, setPantry] = useState<Record<string, boolean>>({})
@@ -27,10 +30,21 @@ export function RecipePage() {
     if (recipe) pushRecent(recipe.id)
   }, [recipe, pushRecent])
 
+  useEffect(() => {
+    setFactor(guestFactor)
+  }, [guestFactor, id])
+
   const scaled = useMemo(
     () => recipe?.ingredients.map((line) => scaleIngredientLine(line, factor)) ?? [],
     [recipe, factor],
   )
+
+  const subHints = useMemo(() => {
+    if (!recipe) return [] as { line: string; swaps: string[] }[]
+    return recipe.ingredients
+      .map((line) => ({ line, swaps: findSubs(line) }))
+      .filter((x) => x.swaps.length)
+  }, [recipe])
 
   const related = useMemo(() => (recipe ? relatedRecipes(recipe) : []), [recipe])
 
@@ -200,6 +214,19 @@ export function RecipePage() {
               ))}
             </div>
           </div>
+
+          {subHints.length ? (
+            <div className="subs-box">
+              <h2>החלפות חכמות</h2>
+              <ul className="tip-list">
+                {subHints.map((s) => (
+                  <li key={s.line}>
+                    <strong>{s.line.split(' ')[0]}…</strong> → {s.swaps.join(' · ')}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           <div className="notes-box">
             <h2>הערות אישיות</h2>

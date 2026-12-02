@@ -3,6 +3,7 @@ export interface ShabbatTimes {
   hebrewDate: string
   candleLighting?: string
   havdalah?: string
+  parasha?: string
   items: { title: string; date: string; category: string }[]
 }
 
@@ -10,26 +11,27 @@ function parseHebcalDate(iso: string): Date {
   return new Date(iso)
 }
 
-export async function fetchJerusalemShabbat(): Promise<ShabbatTimes | null> {
+export async function fetchShabbatTimes(geonameid: number): Promise<ShabbatTimes | null> {
   try {
     const res = await fetch(
-      'https://www.hebcal.com/shabbat?cfg=json&geonameid=281184&M=on&b=18&lg=h',
+      `https://www.hebcal.com/shabbat?cfg=json&geonameid=${geonameid}&M=on&b=18&lg=h`,
     )
     if (!res.ok) return null
     const data = (await res.json()) as {
       title?: string
-      date?: string
       items?: { title: string; date: string; category: string; hebrew?: string }[]
     }
     const items = data.items ?? []
     const candles = items.find((i) => i.category === 'candles')
     const havdalah = items.find((i) => i.category === 'havdalah')
     const heb = items.find((i) => i.category === 'hebdate')
+    const parasha = items.find((i) => i.category === 'parashat')
     return {
-      title: data.title ?? 'שבת בירושלים',
+      title: data.title ?? 'שבת קרובה',
       hebrewDate: heb?.hebrew ?? heb?.title ?? '',
       candleLighting: candles?.date,
       havdalah: havdalah?.date,
+      parasha: parasha?.title,
       items: items.map((i) => ({
         title: i.title,
         date: i.date,
@@ -39,6 +41,11 @@ export async function fetchJerusalemShabbat(): Promise<ShabbatTimes | null> {
   } catch {
     return null
   }
+}
+
+/** @deprecated use fetchShabbatTimes */
+export function fetchJerusalemShabbat() {
+  return fetchShabbatTimes(281184)
 }
 
 export function formatTimeHe(iso?: string): string {
@@ -75,19 +82,4 @@ export function countdownParts(targetIso?: string): {
     seconds,
     passed,
   }
-}
-
-export function nextFridayApprox(): Date {
-  const d = new Date()
-  const day = d.getDay()
-  const add = (5 - day + 7) % 7 || 7
-  const friday = new Date(d)
-  friday.setDate(d.getDate() + (day === 5 && d.getHours() < 18 ? 0 : add === 7 && day !== 5 ? 0 : add))
-  if (day === 5) friday.setDate(d.getDate())
-  else {
-    const delta = (5 - day + 7) % 7
-    friday.setDate(d.getDate() + (delta === 0 ? 7 : delta))
-  }
-  friday.setHours(18, 0, 0, 0)
-  return friday
 }

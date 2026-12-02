@@ -1,16 +1,22 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
+import { CandleAmbiance } from './components/CandleAmbiance'
+import { CommandPalette } from './components/CommandPalette'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { ToastStack } from './components/ToastStack'
 import { AppStateProvider } from './context/AppState'
 import { BrowsePage } from './pages/BrowsePage'
+import { CollectionsPage } from './pages/CollectionsPage'
 import { FavoritesPage } from './pages/FavoritesPage'
 import { HomePage } from './pages/HomePage'
 import { PlannerPage } from './pages/PlannerPage'
 import { RecipePage } from './pages/RecipePage'
 import { RoulettePage } from './pages/RoulettePage'
+import { SeudahPrintPage } from './pages/SeudahPrintPage'
 import { ShoppingPage } from './pages/ShoppingPage'
+import { SpiritPage } from './pages/SpiritPage'
+import { StudioPage } from './pages/StudioPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -34,11 +40,17 @@ function AppRoutes() {
           <Route path="/shopping" element={<ShoppingPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/roulette" element={<RoulettePage />} />
+          <Route path="/studio" element={<StudioPage />} />
+          <Route path="/collections" element={<CollectionsPage />} />
+          <Route path="/spirit" element={<SpiritPage />} />
+          <Route path="/seudah" element={<SeudahPrintPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Footer />
       <ToastStack />
+      <CommandPalette />
+      <CandleAmbiance />
     </>
   )
 }

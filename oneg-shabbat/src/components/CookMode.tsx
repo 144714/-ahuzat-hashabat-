@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Recipe } from '../types'
 import { scaleIngredientLine } from '../lib/menuBuilder'
+import { useAppState } from '../context/AppState'
 
 interface Props {
   recipe: Recipe
@@ -9,9 +10,15 @@ interface Props {
 }
 
 export function CookMode({ recipe, factor, onClose }: Props) {
+  const { unlock, markCooked } = useAppState()
   const [step, setStep] = useState(0)
   const [seconds, setSeconds] = useState(0)
   const [running, setRunning] = useState(false)
+  const [speaking, setSpeaking] = useState(false)
+
+  useEffect(() => {
+    unlock('cook-mode')
+  }, [unlock])
 
   useEffect(() => {
     if (!running) return
@@ -29,6 +36,8 @@ export function CookMode({ recipe, factor, onClose }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose, recipe.steps.length])
 
+  useEffect(() => () => window.speechSynthesis?.cancel(), [])
+
   const mm = String(Math.floor(seconds / 60)).padStart(2, '0')
   const ss = String(seconds % 60).padStart(2, '0')
   const progress = ((step + 1) / recipe.steps.length) * 100
@@ -38,10 +47,26 @@ export function CookMode({ recipe, factor, onClose }: Props) {
     [recipe.ingredients, factor],
   )
 
+  function speak() {
+    if (!window.speechSynthesis) return
+    window.speechSynthesis.cancel()
+    const u = new SpeechSynthesisUtterance(recipe.steps[step])
+    u.lang = 'he-IL'
+    u.rate = 0.95
+    u.onstart = () => setSpeaking(true)
+    u.onend = () => setSpeaking(false)
+    window.speechSynthesis.speak(u)
+  }
+
+  function finish() {
+    markCooked(recipe.id)
+    onClose()
+  }
+
   return (
     <div className="cook-mode" role="dialog" aria-modal="true" aria-label="מצב בישול">
       <div className="cook-mode__bar">
-        <button type="button" className="btn btn--ghost light" onClick={onClose}>
+        <button type="button" className="btn btn--ghost light" onClick={finish}>
           סיום
         </button>
         <strong>{recipe.title}</strong>
@@ -54,6 +79,9 @@ export function CookMode({ recipe, factor, onClose }: Props) {
           </span>
           <button type="button" className="btn btn--ghost light" onClick={() => setSeconds(0)}>
             איפוס
+          </button>
+          <button type="button" className="btn btn--ghost light" onClick={speak}>
+            {speaking ? 'מדבר…' : 'הקראה'}
           </button>
         </div>
       </div>

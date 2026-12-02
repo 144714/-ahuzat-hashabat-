@@ -6,14 +6,19 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <p className="brand-mark">עונג שבת</p>
-          <p>שולחן מלא, מתכונים אמיתיים, וכלים שמלווים אתכם מהקניות עד הקינוח.</p>
+          <p>מטבח · תפריט · קניות · זמנים · זמירות — חוויית שבת שלמה במקום אחד.</p>
+          <p className="muted">לחצו Ctrl/⌘ K לכל פקודה.</p>
         </div>
         <div className="footer-links">
           <Link to="/browse">מתכונים</Link>
-          <Link to="/planner">מתכנן תפריט</Link>
-          <Link to="/shopping">רשימת קניות</Link>
+          <Link to="/studio">סטודיו</Link>
+          <Link to="/planner">תפריט</Link>
+          <Link to="/collections">אוספים</Link>
+          <Link to="/shopping">קניות</Link>
+          <Link to="/spirit">זמירות</Link>
+          <Link to="/seudah">כרטיס סעודה</Link>
           <Link to="/roulette">רולטה</Link>
-          <Link to="/favorites">השולחן שלי</Link>
+          <Link to="/favorites">שלי</Link>
         </div>
       </div>
     </footer>

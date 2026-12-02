@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react'
+import { cities } from '../data/cities'
+import { useAppState } from '../context/AppState'
 import {
   countdownParts,
-  fetchJerusalemShabbat,
+  fetchShabbatTimes,
   formatTimeHe,
   type ShabbatTimes,
 } from '../lib/shabbat'
 
 export function ShabbatClock() {
+  const { cityId, setCityId } = useAppState()
   const [data, setData] = useState<ShabbatTimes | null>(null)
   const [tick, setTick] = useState(0)
   const [loading, setLoading] = useState(true)
+  const city = cities.find((c) => c.id === cityId) ?? cities[0]
 
   useEffect(() => {
     let alive = true
-    fetchJerusalemShabbat().then((res) => {
+    setLoading(true)
+    fetchShabbatTimes(city.geonameid).then((res) => {
       if (alive) {
         setData(res)
         setLoading(false)
@@ -22,7 +27,7 @@ export function ShabbatClock() {
     return () => {
       alive = false
     }
-  }, [])
+  }, [city.geonameid])
 
   useEffect(() => {
     const id = window.setInterval(() => setTick((t) => t + 1), 1000)
@@ -33,13 +38,28 @@ export function ShabbatClock() {
   void tick
 
   return (
-    <section className="shabbat-clock" aria-label="זמני שבת בירושלים">
+    <section className="shabbat-clock" aria-label="זמני שבת">
       <div className="shabbat-clock__glow" aria-hidden />
       <div className="shabbat-clock__inner">
         <div>
-          <p className="eyebrow">זמני שבת · ירושלים</p>
+          <p className="eyebrow">זמני שבת חיים</p>
           <h2>{loading ? 'טוען זמנים…' : data?.title || 'שבת קרובה'}</h2>
-          {data?.hebrewDate ? <p className="muted">{data.hebrewDate}</p> : null}
+          {data?.hebrewDate ? <p className="muted light">{data.hebrewDate}</p> : null}
+          {data?.parasha ? <p className="parasha">פרשת השבוע: {data.parasha}</p> : null}
+          <label className="city-pick">
+            <span>עיר</span>
+            <select
+              className="field"
+              value={cityId}
+              onChange={(e) => setCityId(e.target.value)}
+            >
+              {cities.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
         <div className="clock-grid">
           <div className="clock-pill">
