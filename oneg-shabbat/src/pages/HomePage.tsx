@@ -49,13 +49,13 @@ export function HomePage() {
       <section className="section" style={{ paddingTop: '2.5rem', paddingBottom: '1rem' }}>
         <div className="container">
           <Reveal>
-            <div className="edge-banner">
+            <div className="hasidic-ribbon">
               <p>
-                לוח פקודות בכל רגע: <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> · טיימרי מטבח בפינה ·
-                מצב נרות מהכותרת
+                אווירה חסידית אפלה · לחצו <strong>נגנו</strong> בפינה לניגוני עונג שבת ברקע ·{' '}
+                <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>
               </p>
-              <Link className="btn btn--ghost" to="/studio">
-                פתחו את הסטודיו
+              <Link className="btn btn--ghost" to="/spirit">
+                ברכות וזמירות
               </Link>
             </div>
           </Reveal>

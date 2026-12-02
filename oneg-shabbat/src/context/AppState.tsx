@@ -71,7 +71,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [notes, setNotes] = useLocalStorage<Record<string, string>>('oneg-notes', {})
   const [menu, setMenu] = useLocalStorage<PlannedMenu>('oneg-menu', emptyMenu())
   const [shopping, setShopping] = useLocalStorage<ShopItem[]>('oneg-shop', [])
-  const [candlelight, setCandlelightState] = useLocalStorage('oneg-candle', false)
+  const [candlelight, setCandlelightState] = useLocalStorage('oneg-candle', true)
   const [cityId, setCityId] = useLocalStorage('oneg-city', 'jerusalem')
   const [guests, setGuests] = useLocalStorage('oneg-guests', 6)
   const [achievements, setAchievements] = useLocalStorage<string[]>('oneg-achievements', [])
@@ -80,6 +80,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([])
 
   useEffect(() => {
+    document.documentElement.classList.add('theme-hasidic')
     document.documentElement.classList.toggle('theme-candle', candlelight)
   }, [candlelight])
 

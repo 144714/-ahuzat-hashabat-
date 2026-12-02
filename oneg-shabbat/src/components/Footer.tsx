@@ -6,8 +6,10 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <p className="brand-mark">עונג שבת</p>
-          <p>מטבח · תפריט · קניות · זמנים · זמירות — חוויית שבת שלמה במקום אחד.</p>
-          <p className="muted">לחצו Ctrl/⌘ K לכל פקודה.</p>
+          <p>מטבח · תפריט · קניות · זמנים · זמירות · ניגונים — חוויית שבת חסידית במקום אחד.</p>
+          <p className="muted">
+            ניגונים: kaphtziel (CC BY-NC-SA) · Ctrl/⌘ K לפקודות · נגנו מהפינה למוזיקת רקע
+          </p>
         </div>
         <div className="footer-links">
           <Link to="/browse">מתכונים</Link>

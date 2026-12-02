@@ -202,8 +202,8 @@ export const recipes: Recipe[] = [
     tips: ['קירור קצר לפני הטיגון שומר על הצורה.'],
     tags: ['פרווה', 'מודרני', 'מטוגן'],
     image:
-      'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'לביבות דג פריכות על צלחת',
+      'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1400&q=80',
+    imageAlt: 'מנות דג מוכנות להגשה',
   },
   {
     id: 'chicken-soup',
@@ -494,8 +494,8 @@ export const recipes: Recipe[] = [
     tips: ['תבנית חמה = קראסט שלא ישכחו.'],
     tags: ['פרווה', 'מסורתי', 'אפייה'],
     image:
-      'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'קוגל תפוחי אדמה פרוס',
+      'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1400&q=80',
+    imageAlt: 'קוגל תפוחי אדמה פרוס וזהוב',
   },
   {
     id: 'lokshen-kugel',
@@ -611,7 +611,7 @@ export const recipes: Recipe[] = [
     tips: ['ככל שמבשלים יותר — כך המטבוחה מתוקה ועמוקה יותר.'],
     tags: ['פרווה', 'מסורתי', 'מבושל'],
     image:
-      'https://images.unsplash.com/photo-1568158879083-c42860933ed7?auto=format&fit=crop&w=1400&q=80',
+      'https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=1400&q=80',
     imageAlt: 'סלט עגבניות מבושל אדום',
   },
   {
@@ -639,8 +639,8 @@ export const recipes: Recipe[] = [
     tips: ['סינון טוב של נוזלי החציל מונע סלט מימי.'],
     tags: ['פרווה', 'מסורתי', 'מעושן'],
     image:
-      'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'סלט חצילים עם טחינה',
+      'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1400&q=80',
+    imageAlt: 'סלט חצילים קלויים',
   },
   {
     id: 'coleslaw-parve',
@@ -846,8 +846,8 @@ export const recipes: Recipe[] = [
     tips: ['סירופ בסוף נותן ברק ולחות לשבוע.'],
     tags: ['פרווה', 'מודרני', 'שוקולד'],
     image:
-      'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'באבקה שוקולד פרוסה',
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80',
+    imageAlt: 'מאפה שמרים מתוק פרוס',
   },
   {
     id: 'compote',
@@ -902,8 +902,8 @@ export const recipes: Recipe[] = [
     tips: ['בצק קר נגלל יפה יותר ולא זולג.'],
     tags: ['חלבי', 'מסורתי', 'עוגיות'],
     image:
-      'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'מאפי שוקולד סהרוניים',
+      'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1400&q=80',
+    imageAlt: 'מאפים מתוקים לשבת',
   },
   {
     id: 'kiddush-wine',

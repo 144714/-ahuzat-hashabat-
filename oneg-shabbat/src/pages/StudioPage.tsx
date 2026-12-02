@@ -11,8 +11,6 @@ export function StudioPage() {
     setGuests,
     candlelight,
     setCandlelight,
-    ambiance,
-    setAmbiance,
     achievements,
     cooked,
     favorites,
@@ -126,25 +124,18 @@ export function StudioPage() {
           </div>
 
           <div className="studio-card">
-            <h2>אווירה</h2>
+            <h2>אווירה חסידית</h2>
             <div className="action-row">
               <button
                 type="button"
                 className={`btn ${candlelight ? '' : 'btn--ghost'}`}
                 onClick={() => setCandlelight(!candlelight)}
               >
-                {candlelight ? 'מצב נרות דולק' : 'הדלקת מצב נרות'}
-              </button>
-              <button
-                type="button"
-                className={`btn ${ambiance ? '' : 'btn--ghost'}`}
-                onClick={() => setAmbiance(!ambiance)}
-              >
-                {ambiance ? 'צליל רקע פעיל' : 'צליל רקע עדין'}
+                {candlelight ? 'להבות נרות דולקות' : 'הדלקת להבות נרות'}
               </button>
             </div>
             <p className="muted" style={{ marginTop: '0.75rem' }}>
-              טיפ: Ctrl/⌘ K פותח לוח פקודות בכל מקום באתר.
+              ניגוני עונג שבת — כפתור <strong>נגנו</strong> בפינה. Ctrl/⌘ K ללוח פקודות.
             </p>
           </div>
 
